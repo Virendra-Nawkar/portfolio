@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Inconsolata } from 'next/font/google';
+import { ThemeProvider } from "@/components/theme-provider"
+
 
 const inconsolata = Inconsolata({
   subsets: ['latin'],
@@ -25,11 +27,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inconsolata.variable}>
+    <html lang="en" className={inconsolata.variable} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-inconsolata` }
+        className={`${geistSans.variable} ${geistMono.variable} antialiased font-inconsolata`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+
       </body>
     </html>
   );
