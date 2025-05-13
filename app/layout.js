@@ -1,5 +1,12 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Inconsolata } from 'next/font/google';
+
+const inconsolata = Inconsolata({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'], // Add multiple weights
+  variable: '--font-inconsolata',
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,9 +25,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inconsolata.variable}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased font-inconsolata` }
       >
         {children}
       </body>
