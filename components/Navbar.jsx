@@ -7,7 +7,6 @@ import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import { TypeAnimation } from 'react-type-animation';
 
-
 const ThemeToggleButton = () => {
   const { setTheme, resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
@@ -51,7 +50,7 @@ const Navbar = () => {
     <div
       className={`h-16 fixed top-0 left-0 right-0 z-10 border-b duration-300 ${
         scrolled
-          ? "bg-gray-300 dark:bg-[#1f194a] border-b-gray-200 dark:border-b-gray-800"
+          ? "bg-gray-300 dark:bg-[#1f194a] border-b-gray-200 dark:border-b-gray-800 backdrop-blur-sm"
           : "bg-transparent border-b-transparent"
       }`}
     >

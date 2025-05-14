@@ -18,7 +18,7 @@ const Hero = () => {
         transition={{ duration: 1 }}
         className="w-full lg:w-1/2 text-center lg:text-left"
       >
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight">
+        <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-600">
             Hello, I'm Virendra
           </span>
