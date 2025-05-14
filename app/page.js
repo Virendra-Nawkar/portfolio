@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Separator } from "@/components/ui/separator"
 import TechStack from "@/components/TechStack";
 import About from "@/components/About";
+import Projects from "@/components/Projects";
 
 export default function Home() {
   return (
@@ -15,6 +16,8 @@ export default function Home() {
       <TechStack />
       <Separator />
       <About />
+      <Separator />
+      <Projects/>
       {/* <Skills /> */}
     </div>
   );
