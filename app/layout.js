@@ -1,12 +1,13 @@
+// app/layout.jsx (or app/layout.tsx if using TS)
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Inconsolata } from 'next/font/google';
-import { ThemeProvider } from "@/components/theme-provider"
-
+import { ThemeProvider } from "@/components/theme-provider";
+import LoaderWrapper from "@/components/LoaderWrapper";
 
 const inconsolata = Inconsolata({
   subsets: ['latin'],
-  weight: ['400', '500', '700'], // Add multiple weights
+  weight: ['400', '500', '700'],
   variable: '--font-inconsolata',
 });
 
@@ -37,9 +38,10 @@ export default function RootLayout({ children }) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <LoaderWrapper>
+            {children}
+          </LoaderWrapper>
         </ThemeProvider>
-
       </body>
     </html>
   );
