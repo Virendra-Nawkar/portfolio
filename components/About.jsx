@@ -7,11 +7,11 @@ const About = () => {
     return (
         <section
             id="about"
-            className="py-10 px-10 bg-white dark:bg-[#151130] text-black dark:text-white transition-colors duration-500"
+            className="py-10 px-20 bg-white dark:bg-[#151130] text-black dark:text-white transition-colors duration-500"
         >
             <div className="max-w-6xl mx-auto text-center">
                 <motion.h2
-                    className="text-4xl font-bold mb-10"
+                    className="text-4xl font-bold"
                     initial={{ opacity: 0, y: -30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
@@ -20,7 +20,7 @@ const About = () => {
                     About Me
                 </motion.h2>
 
-                <div className="flex flex-col-reverse lg:flex-row items-center gap-10">
+                <div className="flex flex-col-reverse lg:flex-row items-center gap-2">
                     {/* Image */}
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
@@ -30,6 +30,7 @@ const About = () => {
                         className="w-full max-w-md"
                     >
                         <Image
+                            className="hidden lg:block"
                             width={300}
                             height={300}
                             src="/about-me.png"

@@ -70,6 +70,7 @@ const Hero = () => {
         className="w-full lg:w-1/2 flex justify-center relative"
       >
         <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[400px] lg:h-[400px]">
+          {/* Animated Background - Bigger */}
           <Image
             src="/animated-bg.svg"
             alt="animated background"
@@ -77,18 +78,24 @@ const Hero = () => {
             className="object-contain absolute animate-pulse"
             priority
           />
+
+          {/* Avatar - Normal size */}
           <Image
             src="/Avatar.png"
             alt="Virendra Avatar"
             layout="fill"
-            className="object-contain absolute"
+            className="object-contain absolute scale-70"
             priority
           />
         </div>
       </motion.div>
+
     </section>
   );
 };
 
 export default Hero;
-3
+
+
+
+// qwiklabs-gcp-03-2806a869bc9e
