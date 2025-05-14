@@ -1,18 +1,18 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
-import Github from "../public/github-icon.svg";
-import Linkedin from "../public/linkedin-icon.svg";
-import Insta from "../public/insta.svg";
-import Call from "../public/call.svg";
+import Github from "../public/github-icon.svg"
+import Linkedin from "../public/linkedin-icon.svg"
+import Insta from "../public/insta.svg"
+import Call from "../public/call.svg"
 
 const Footer = () => {
     return (
-        <footer className='h-15 bg-white dark:bg-[#151130] flex items-center justify-between p-6'>
-            <p>virpages.com</p>
-            <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
+        <footer className="bg-white dark:bg-[#151130] text-sm text-center md:text-left px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-black dark:text-white font-semibold">virpages.com</p>
+            <p className="text-black dark:text-white">© {new Date().getFullYear()} - All rights reserved</p>
 
-            <div className="social flex flex-row gap-2">
+            <div className="flex gap-3 items-center">
                 <div className="social flex flex-row gap-2">
                     <Link
                         href="https://www.linkedin.com/in/virendra-nawkar-7ab464246/"
@@ -59,4 +59,5 @@ const Footer = () => {
         </footer>
     )
 }
+
 export default Footer

@@ -59,7 +59,7 @@ const projectsData = [
 // ✅ Component
 const Projects = () => {
     return (
-        <div className="px-4 py-8">
+        <div className="px-4 py-8" id="projects">
             <motion.h2
                 className="text-4xl font-bold mb-10 text-center text-gray-800 dark:text-white"
                 initial={{ opacity: 0, y: -30 }}

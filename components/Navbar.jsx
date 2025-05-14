@@ -1,17 +1,33 @@
 "use client"
 
-import Link from 'next/link'
+import Link from "next/link"
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid"
 import { useTheme } from "next-themes"
-import { Button } from "@/components/ui/button"
+import logo from "../public/logofinal.svg"
 
-const ThemeToggleButton = () => {
-  const { setTheme, resolvedTheme } = useTheme()
+const navLinks = [
+  { title: "Home", path: "#home" },
+  { title: "About", path: "#about" },
+  { title: "Projects", path: "#projects" },
+  { title: "Contact", path: "#contact" },
+]
+
+const Navbar = () => {
+  const [navbarOpen, setNavbarOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { setTheme, resolvedTheme } = useTheme()
 
   useEffect(() => {
     setMounted(true)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   if (!mounted) return null
@@ -21,58 +37,69 @@ const ThemeToggleButton = () => {
   }
 
   return (
-    <Button variant="outline" size="icon" onClick={toggleTheme}>
-      <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
-  )
-}
-
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  return (
-    <div
-      className={`h-16 fixed top-0 left-0 right-0 z-10 border-b duration-300 ${
-        scrolled
-          ? "bg-gray-300 dark:bg-[#1f194a] border-b-gray-200 dark:border-b-gray-800 backdrop-blur-sm"
-          : "bg-transparent border-b-transparent"
-      }`}
+    <nav
+      className={`fixed top-0 left-0 right-0 z-10 border-b duration-300 ${scrolled
+          ? "bg-white dark:bg-[#1f194a] border-gray-200 dark:border-gray-800 backdrop-blur-sm"
+          : "bg-transparent border-transparent"
+        }`}
     >
-      <div className="mx-auto h-16 flex justify-between items-center px-10">
-        <div className='logo flex gap-1'>
-          <span className='text-[#ad34ff] text-2xl font-extrabold'>&lt;</span>
-          <span className='text-2xl font-extrabold'>virpages.com</span>
-          <span className='text-[#ad34ff] text-2xl font-extrabold'>/&gt;</span>
+      <div className="flex justify-between items-center px-6 py-3">
+        {/* Logo */}
+        <Link href="/" className="text-xl md:text-2xl font-bold flex items-center gap-2">
+          {/* <Image src={logo} alt="Logo" className="w-8 h-8" /> */}
+          <span className="text-black dark:text-white">
+            <span className='text-[#ad34ff] text-2xl font-extrabold'>&lt;</span>
+            <span className='text-2xl font-extrabold'>virpages.com</span>
+            <span className='text-[#ad34ff] text-2xl font-extrabold'>/&gt;</span>
+          </span>
+        </Link>
+
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-6">
+          {navLinks.map((link, index) => (
+            <Link
+              key={index}
+              href={link.path}
+              className="text-black dark:text-white hover:text-[#ad34ff] transition-colors duration-300"
+            >
+              {link.title}
+            </Link>
+          ))}
+          <button onClick={toggleTheme} className="text-black dark:text-white">
+            {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
         </div>
 
-        <div className='content flex gap-4 items-center'>
-          {["Home", "About", "Projects", "Contact"].map((text) => (
-            <div
-              key={text}
-              className="relative text-black dark:text-white cursor-pointer transition-all ease-in-out before:transition-[width] before:ease-in-out before:duration-700 before:absolute before:bg-[#ad34ff] before:origin-center before:h-[1px] before:w-0 hover:before:w-[50%] before:bottom-0 before:left-[50%] after:transition-[width] after:ease-in-out after:duration-700 after:absolute after:bg-[#ad34ff] after:origin-center after:h-[1px] after:w-0 hover:after:w-[50%] after:bottom-0 after:right-[50%]"
-            >
-              <Link href={`#${text}`} className='hover:text-[#ad34ff]'>{text}</Link>
-            </div>
-          ))}
-          <ThemeToggleButton />
+        {/* Mobile Hamburger */}
+        <div className="md:hidden flex gap-4 items-center">
+          <button onClick={toggleTheme} className="text-black dark:text-white">
+            {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          <button
+            onClick={() => setNavbarOpen(!navbarOpen)}
+            className="text-black dark:text-white"
+          >
+            {navbarOpen ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
+          </button>
         </div>
       </div>
-    </div>
+
+      {/* Mobile Overlay Menu */}
+      {navbarOpen && (
+        <div className="md:hidden bg-white dark:bg-[#1f194a] px-6 py-4 space-y-4">
+          {navLinks.map((link, index) => (
+            <Link
+              key={index}
+              href={link.path}
+              onClick={() => setNavbarOpen(false)}
+              className="block text-black dark:text-white hover:text-[#ad34ff] transition-colors duration-300"
+            >
+              {link.title}
+            </Link>
+          ))}
+        </div>
+      )}
+    </nav>
   )
 }
 
