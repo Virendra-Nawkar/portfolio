@@ -92,7 +92,7 @@ const Navbar = () => {
               key={index}
               href={link.path}
               onClick={() => setNavbarOpen(false)}
-              className="block text-black dark:text-white hover:text-[#ad34ff] transition-colors duration-300"
+              className="block text-black dark:text-white hover:text-[#ad34ff] transition-colors duration-300 text-center"
             >
               {link.title}
             </Link>
