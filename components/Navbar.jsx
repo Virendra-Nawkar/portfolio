@@ -41,8 +41,8 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-10 border-b duration-300 ${scrolled
           ? "bg-white dark:bg-[#1f194a] border-gray-200 dark:border-gray-800 backdrop-blur-sm"
           : "bg-transparent border-transparent"
-        }`}
-    >
+        }`}>
+          
       <div className="flex justify-between items-center px-6 py-3">
         {/* Logo */}
         <Link href="/" className="text-xl md:text-2xl font-bold flex items-center gap-2">
