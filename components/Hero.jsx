@@ -24,7 +24,7 @@ const Hero = () => {
           </span>
           <br />
           <TypeAnimation
-            sequence={["Web Developer", 1000, "Figma Designer", 1000, "UI/UX Designer", 1000]}
+            sequence={["Web Developer", 1000, "Full Stack Developer", 1000, "DevOps", 1000]}
             wrapper="span"
             speed={50}
             repeat={Infinity}

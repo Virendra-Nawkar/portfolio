@@ -5,7 +5,6 @@ import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
-import { TypeAnimation } from 'react-type-animation';
 
 const ThemeToggleButton = () => {
   const { setTheme, resolvedTheme } = useTheme()
