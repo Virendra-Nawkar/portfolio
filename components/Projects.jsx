@@ -54,6 +54,15 @@ const projectsData = [
         previewUrl: "https://virpages.com/",
         gitUrl: "https://github.com/Virendra-Nawkar/PortfolioFromScratch",
     },
+
+    {
+        id: 7,
+        title: "Portfolio From Scratch",
+        description: "Hand-built portfolio project from scratch.",
+        imgUrl: "/Projects/Pr-Port-Scratch.png",
+        previewUrl: "https://virpages.com/",
+        gitUrl: "https://github.com/Virendra-Nawkar/PortfolioFromScratch",
+    },
 ];
 
 // ✅ Component
